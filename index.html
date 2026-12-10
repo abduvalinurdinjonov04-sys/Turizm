@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andijon Sayohat Marshruti</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="sarlavha">
+        <span class="belgi">SAYOHAT JURNALI</span>
+        <h1>Viloyatimizning Turistik Obyektlari</h1>
+        <p>Tarixiy yodgorliklar, muqaddas ziyoratgohlar va so'lim dam olish maskanlari bo'ylab yo'l xaritasi</p>
+
+        <div class="filtrlar">
+            <button class="tugma aktiv" onclick="tanla('barchasi', this)">Barchasi</button>
+            <button class="tugma" onclick="tanla('tarixiy', this)">Tarixiy joylar</button>
+            <button class="tugma" onclick="tanla('ziyorat', this)">Ziyoratgohlar</button>
+            <button class="tugma" onclick="tanla('dam', this)">Dam olish maskanlari</button>
+        </div>
+    </header>
+
+    <main class="marshrut">
+
+        <div class="bekat" data-tur="tarixiy" onclick="batafsilOch(this)">
+            <span class="raqam">01</span>
+            <div class="matn">
+                <small>TARIXIY JOY</small>
+                <h2>Jome masjidi va minorasi</h2>
+                <p>XIX asr me'morchiligi durdonasi. Baland minorasi va keng hovlisi bilan shaharning tashrif qog'ozi hisoblanadi.</p>
+                <div class="batafsil">
+                    <p class="manzil"><b>Manzil:</b> Andijon shahri, eski shahar markazi</p>
+                   
+                </div>
+            </div>
+        </div>
+
+        <div class="bekat" data-tur="ziyorat" onclick="batafsilOch(this)">
+            <span class="raqam">02</span>
+            <div class="matn">
+                <small>ZIYORATGOH</small>
+                <h2>Qutayba ibn Muslim ziyoratgohi</h2>
+                <p>Jalolquduq tumanidagi qadimiy va muqaddas ziyorat maskani. Har yili minglab mehmonlar tashrif buyuradi.</p>
+                <div class="batafsil">
+                    <p class="manzil"><b>Manzil:</b> Andijon viloyati, Jalolquduq tumani</p>
+                   
+                </div>
+            </div>
+        </div>
+
+        <div class="bekat" data-tur="dam" onclick="batafsilOch(this)">
+            <span class="raqam">03</span>
+            <div class="matn">
+                <small>DAM OLISH MASKANI</small>
+                <h2>Xonobod tog' oldi hududi</h2>
+                <p>Salqin havosi, yashil bog'lari va dam olish uylari bilan mashhur bo'lgan eng so'lim shahar.</p>
+                <div class="batafsil">
+                    <p class="manzil"><b>Manzil:</b> Andijon viloyati, Xonobod shahri</p>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="bekat" data-tur="tarixiy" onclick="batafsilOch(this)">
+            <span class="raqam">04</span>
+            <div class="matn">
+                <small>TARIXIY JOY</small>
+                <h2>Bobur milliy bog'i (Bog'ishamol)</h2>
+                <p>Zahiriddin Muhammad Bobur xotirasiga barpo etilgan tepalikdagi bog', ramziy qabr va muzey majmuasi.</p>
+                <div class="batafsil">
+                    <p class="manzil"><b>Manzil:</b> Andijon shahri, Bog'ishamol tepaligi</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bekat" data-tur="ziyorat" onclick="batafsilOch(this)">
+            <span class="raqam">05</span>
+            <div class="matn">
+                <small>ZIYORATGOH</small>
+                <h2>Bibixonim ziyoratgohi</h2>
+                <p>Qadimdan ziyoratchilar keladigan sokin va fayzli tarixiy qadamjo.</p>
+                <div class="batafsil">
+                    <p class="manzil"><b>Manzil:</b> Andijon viloyati hududi</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bekat" data-tur="dam" onclick="batafsilOch(this)">
+            <span class="raqam">06</span>
+            <div class="matn">
+                <small>DAM OLISH MASKANI</small>
+                <h2>Shirmonbuloq dam olish maskani</h2>
+                <p>Shifobaxsh buloq suvi va oilaviy hordiq chiqarish uchun tabiat qo'ynidagi maskan.</p>
+                <div class="batafsil">
+                    <p class="manzil"><b>Manzil:</b> Andijon viloyati, Buloqboshi / Shirmonbuloq hududi</p>
+                    
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <section class="taklif">
+        <h2>Sayohat rejangizni saqlang</h2>
+        <form id="rejaForm">
+            <input type="text" id="ism" placeholder="Ismingiz" required>
+            <input type="text" id="joy" placeholder="Qaysi bekatni tanladingiz?" required>
+            <button type="submit">Rejaga qo'shish</button>
+        </form>
+        <p id="natija"></p>
+    </section>
+
+    <footer class="taglik">
+        <p>2026 — Viloyatimiz Turistik Obyektlari | O'quv veb-loyihasi</p>
+    </footer>
+
+    <script>
+        function tanla(tur, bosilganTugma) {
+            document.querySelectorAll('.tugma').forEach(t => t.classList.remove('aktiv'));
+            bosilganTugma.classList.add('aktiv');
+
+            document.querySelectorAll('.bekat').forEach(bekat => {
+                if (tur === 'barchasi' || bekat.dataset.tur === tur) {
+                    bekat.classList.remove('xira');
+                } else {
+                    bekat.classList.add('xira');
+                }
+            });
+        }
+
+        function batafsilOch(bekatElementi) {
+            const batafsilBlok = bekatElementi.querySelector('.batafsil');
+            batafsilBlok.classList.toggle('ochiq');
+        }
+
+        document.getElementById('rejaForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const ism = document.getElementById('ism').value;
+            const joy = document.getElementById('joy').value;
+            document.getElementById('natija').textContent = ism + " uchun \"" + joy + "\" manzili sayohat rejasiga qo'shildi!";
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
