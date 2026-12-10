@@ -10,8 +10,6 @@ body {
     color: #f8fafc;
     line-height: 1.6;
 }
-
-/* Yuqori qism */
 .sarlavha {
     text-align: center;
     padding: 60px 20px 40px;
@@ -40,8 +38,6 @@ body {
     max-width: 600px;
     margin: 0 auto 25px;
 }
-
-/* Filtr tugmalari */
 .filtrlar {
     display: flex;
     justify-content: center;
@@ -65,8 +61,6 @@ body {
     font-weight: bold;
     border-color: #f59e0b;
 }
-
-/* Marshrut chizig'i (Timeline) */
 .marshrut {
     max-width: 800px;
     margin: 40px auto;
@@ -140,8 +134,6 @@ body {
     color: #cbd5e1;
     font-size: 15px;
 }
-
-/* Bosilganda ochiladigan blok */
 .batafsil {
     display: none;
     margin-top: 14px;
@@ -165,7 +157,6 @@ body {
     border-radius: 8px;
 }
 
-/* Reja formasi */
 .taklif {
     max-width: 800px;
     margin: 50px auto;
